@@ -1,5 +1,163 @@
 // NOTE: Per-project CreativeWork JSON-LD injected on advanced-project.html for /prosjekter/{slug} URLs.
 window.__PROJECT_SCHEMA_BY_SLUG = {
+  "vinoa": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://formaa.no/#website",
+        "name": "Formaa",
+        "url": "https://formaa.no/",
+        "publisher": {
+          "@id": "https://formaa.no/#organization"
+        },
+        "inLanguage": [
+          "nb-NO",
+          "en"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://formaa.no/prosjekter/vinoa#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Formaa AS",
+            "item": "https://formaa.no/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Prosjekter",
+            "item": "https://formaa.no/prosjekter"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Vinoa",
+            "item": "https://formaa.no/prosjekter/vinoa"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://formaa.no/prosjekter/vinoa",
+        "name": "Vinoa | Industridesign og produktdesign",
+        "url": "https://formaa.no/prosjekter/vinoa",
+        "description": "Eksklusiv serveringskoffert for to. Vi har bygget en 3D-modell og visualiseringer som viser kofferten lukket, åpnet og i bruk: plass til flaske og to glass, skjærefjøl i tre som også er lokk, uttakbart snacksbrett, og korketrekker og flaskepropp i eget etui.",
+        "inLanguage": "nb-NO",
+        "isPartOf": {
+          "@id": "https://formaa.no/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://formaa.no/#organization",
+          "name": "Formaa",
+          "url": "https://formaa.no/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://formaa.no/assets/formaa-logo.svg"
+          },
+          "legalName": "Formaa AS",
+          "alternateName": [
+            "Formaa",
+            "Formaa Design",
+            "formaaa"
+          ],
+          "taxID": "937772505",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Brønnøysundregistrene",
+            "value": "937772505"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/formaaa/",
+            "https://www.instagram.com/formaa.no?igsh=Y3F4a2Nsc3V1Z2di&utm_source=qr",
+            "https://www.facebook.com/groups/2180500666141671/",
+            "https://t.me/designformaa",
+            "https://www.behance.net/formaa",
+            "https://x.com/FormaaDesignAS",
+            "https://www.reddit.com/user/Formaa-Design/"
+          ]
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://formaa.no/prosjekter/vinoa#project",
+        "name": "Vinoa",
+        "description": "Eksklusiv serveringskoffert for to. Vi har bygget en 3D-modell og visualiseringer som viser kofferten lukket, åpnet og i bruk: plass til flaske og to glass, skjærefjøl i tre som også er lokk, uttakbart snacksbrett, og korketrekker og flaskepropp i eget etui.",
+        "url": "https://formaa.no/prosjekter/vinoa",
+        "inLanguage": "nb-NO",
+        "image": "https://formaa.no/assets/images/Projects/Vinoa/Vinoa12.webp",
+        "mainEntityOfPage": {
+          "@id": "https://formaa.no/prosjekter/vinoa"
+        },
+        "creator": {
+          "@type": "Organization",
+          "@id": "https://formaa.no/#organization",
+          "name": "Formaa",
+          "url": "https://formaa.no/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://formaa.no/assets/formaa-logo.svg"
+          },
+          "legalName": "Formaa AS",
+          "alternateName": [
+            "Formaa",
+            "Formaa Design",
+            "formaaa"
+          ],
+          "taxID": "937772505",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Brønnøysundregistrene",
+            "value": "937772505"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/formaaa/",
+            "https://www.instagram.com/formaa.no?igsh=Y3F4a2Nsc3V1Z2di&utm_source=qr",
+            "https://www.facebook.com/groups/2180500666141671/",
+            "https://t.me/designformaa",
+            "https://www.behance.net/formaa",
+            "https://x.com/FormaaDesignAS",
+            "https://www.reddit.com/user/Formaa-Design/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://formaa.no/#organization",
+          "name": "Formaa",
+          "url": "https://formaa.no/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://formaa.no/assets/formaa-logo.svg"
+          },
+          "legalName": "Formaa AS",
+          "alternateName": [
+            "Formaa",
+            "Formaa Design",
+            "formaaa"
+          ],
+          "taxID": "937772505",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Brønnøysundregistrene",
+            "value": "937772505"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/formaaa/",
+            "https://www.instagram.com/formaa.no?igsh=Y3F4a2Nsc3V1Z2di&utm_source=qr",
+            "https://www.facebook.com/groups/2180500666141671/",
+            "https://t.me/designformaa",
+            "https://www.behance.net/formaa",
+            "https://x.com/FormaaDesignAS",
+            "https://www.reddit.com/user/Formaa-Design/"
+          ]
+        }
+      }
+    ]
+  },
   "obseed-custom-8-string-guitar": {
     "@context": "https://schema.org",
     "@graph": [

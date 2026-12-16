@@ -5,6 +5,12 @@
   // KAPASITET (grønn merknad): maks 102 tegn per melding uten lenke, maks 96 tegn med lenkeikon — 3 linjer @ 21rem boks (se styles/home.css).
   // NOTE: Manual message list — optional href shows link icon; published is ISO date (yyyy-mm-dd).
   const HOME_NEWS_MESSAGES_NO = [
+    // NOTE: Vinoa — 3D-modellering og visualisering er ferdigstilt.
+    {
+      text: 'Ferdigstilt 3D-modellering og visualisering for Vinoa.',
+      href: '/prosjekter/vinoa',
+      published: '2026-12-16',
+    },
     {
       text: 'Sjekk ut den kule og nyttige materialkatalogen vi har laget.',
       href: '/katalog',
@@ -44,6 +50,12 @@
 
   // NOTE: English ticker copy for /en/ pages (keep roughly the same length limits as NO).
   const HOME_NEWS_MESSAGES_EN = [
+    // NOTE: Vinoa — 3D modeling and visualization work is finished.
+    {
+      text: 'Finished 3D modeling and visualization for Vinoa.',
+      href: '/prosjekter/vinoa',
+      published: '2026-12-16',
+    },
     {
       text: 'Check out the useful material catalogue we put together.',
       href: '/katalog',

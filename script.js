@@ -239,6 +239,7 @@ class SinglePagePortfolio {
     const normalizeProjects = (manifest) => {
       // NOTE: Hardcoded project order shared by homepage grid and project detail prev/next navigation.
       const preferredOrder = [
+        'vinoa',
         'obseed',
         'undo',
         'nomos',
@@ -1724,6 +1725,7 @@ class SinglePagePortfolio {
   // NOTE: Stable per-project page URL used for both navigation and social sharing previews.
   getProjectSharePath(slug) {
     const prosjekterPathBySlug = {
+      vinoa: 'vinoa',
       obseed: 'obseed-custom-8-string-guitar',
       undo: 'undo-desertification',
       h2o: 'h2o-bottle-pedometer',

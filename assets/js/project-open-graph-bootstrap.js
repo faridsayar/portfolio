@@ -6,6 +6,7 @@
 
   // NOTE: Public /prosjekter/{seo-slug} segment → catalog slug in projects-manifest.
   const SEO_SLUG_TO_CATALOG = {
+    vinoa: 'vinoa',
     'obseed-custom-8-string-guitar': 'obseed',
     'undo-desertification': 'undo',
     'nomos-branding': 'nomos',

@@ -4152,6 +4152,16 @@ main.gallery-page section[aria-label='Om idegalleriet'] .service-tags {
   font-weight: var(--font-weight-semibold);
 }
 
+/* NOTE: Prelaunch campaign copy under a project summary, with the signup button directly below the text. */
+.project-summary__campaign {
+  margin-top: 0.4rem;
+}
+
+.project-summary__campaign .inquiry-cta {
+  margin-top: 0.35rem;
+  margin-bottom: 5rem;
+}
+
 /* NOTE: CTA sections stay transparent so global page gradient flows continuously. */
 .section--project-cta {
   background: transparent;
@@ -4408,6 +4418,45 @@ main.gallery-page section[aria-label='Om idegalleriet'] .service-tags {
   border-color: var(--color-hover-a42);
   color: var(--color-hover);
   background: var(--color-hover-a06);
+}
+
+/* NOTE: Project summary links — same square social buttons, in a row above the text on small screens and a vertical strip beside the text on desktop. */
+.project-summary-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.project-summary-layout > .social-links {
+  flex-direction: row;
+  margin-top: 0;
+}
+
+/* NOTE: Project social squares are twice the default 2.5rem size at every screen width. */
+.project-summary-layout > .social-links .social-link {
+  width: 5rem;
+  height: 5rem;
+}
+
+.project-summary-layout > .social-links .social-link svg {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.project-summary-layout > .project-summary {
+  margin: 0;
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .project-summary-layout {
+    flex-direction: row;
+  }
+
+  .project-summary-layout > .social-links {
+    flex-direction: column;
+  }
 }
 
 .contact-item {

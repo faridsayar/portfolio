@@ -2,6 +2,7 @@
 
 /** @type {string[]} catalog slugs in display order */
 export const PREFERRED_PROJECT_ORDER = [
+  'vinoa',
   'obseed',
   'undo',
   'nomos',

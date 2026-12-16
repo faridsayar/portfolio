@@ -4,7 +4,7 @@ import { SITE, scriptBlock, buildProjectGraph, buildProjectsHubGraph } from './s
 import { resolveProjectSeoMeta, PROJECTS_HUB_SEO } from './project-seo-meta.mjs';
 
 /** NOTE: Bump when script.js project-page behavior changes (cache bust on static pages). */
-export const PROJECT_PAGE_SCRIPT_VERSION = 16;
+export const PROJECT_PAGE_SCRIPT_VERSION = 19;
 
 /** NOTE: Escape text for HTML text nodes. */
 function escapeHtml(value) {
@@ -67,6 +67,70 @@ function buildThumbButtons(images, projectTitle) {
     .join('\n');
 }
 
+// NOTE: Square external-link icons for a project's own site and Instagram. Same paths as the footer social row.
+const PROJECT_LINK_ICONS = {
+  web: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`,
+  instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 1.8A3.7 3.7 0 0 0 3.8 7.5v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7h-9Zm10.1 1.37a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>`,
+};
+
+/** NOTE: Vertical-on-desktop link strip beside the project summary. Empty when the project has no links. */
+function buildProjectSocialLinks(project) {
+  const links = Array.isArray(project.links) ? project.links : [];
+  const anchors = links
+    .map((link) => {
+      const icon = PROJECT_LINK_ICONS[link?.type];
+      if (!icon || typeof link.href !== 'string' || link.href.trim() === '') return '';
+      const label =
+        typeof link.label === 'string' && link.label.trim() !== '' ? link.label : link.type;
+      return `            <a
+              class="social-link"
+              href="${escapeAttr(link.href)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="${escapeAttr(label)}"
+            >
+              ${icon}
+            </a>`;
+    })
+    .filter(Boolean);
+
+  if (anchors.length === 0) return '';
+
+  return `          <div class="social-links social-links--beside-summary" aria-label="Prosjektlenker">
+${anchors.join('\n')}
+          </div>`;
+}
+
+function buildSummarySection(narrative, socialLinksMarkup) {
+  const summary = `          <div class="project-summary">
+            <p class="project-summary__item">
+              <strong>Problem:</strong>
+              <span data-project-problem>${escapeHtml(narrative.problem)}</span>
+            </p>
+            <p class="project-summary__item">
+              <strong>Løsning:</strong>
+              <span data-project-solution>${escapeHtml(narrative.solution)}</span>
+            </p>
+            <p class="project-summary__item">
+              <strong>Resultat:</strong>
+              <span data-project-outcome>${escapeHtml(narrative.outcome)}</span>
+            </p>
+          </div>`;
+
+  const body = socialLinksMarkup
+    ? `          <div class="project-summary-layout">
+${socialLinksMarkup}
+${summary}
+          </div>`
+    : summary;
+
+  return `      <section class="section section--project-summary" aria-label="Prosjektoppsummering">
+        <div class="section-inner">
+${body}
+        </div>
+      </section>`;
+}
+
 function buildProjectGridCards(projects, seoSlugForCatalog) {
   return projects
     .map((project) => {
@@ -112,6 +176,7 @@ export function renderProjectPageHtml({ project, seoSlug, narratives, prevSeoSlu
   const imageAlt = project.title;
   const { descEn, keywords } = resolveProjectSeoMeta(project);
   const narrative = buildNarrative(narratives, project);
+  const summarySection = buildSummarySection(narrative, buildProjectSocialLinks(project));
   const schemaGraph = buildProjectGraph({
     url: canonicalUrl,
     title: project.title,
@@ -168,7 +233,7 @@ export function renderProjectPageHtml({ project, seoSlug, narratives, prevSeoSlu
       sizes="192x192"
     />
 
-    <link rel="stylesheet" href="/styles/base.css?v=61" />
+    <link rel="stylesheet" href="/styles/base.css?v=62" />
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JSX18YWHXS"></script>
     <script>
@@ -300,24 +365,7 @@ ${thumbButtons}
         </a>
       </nav>
 
-      <section class="section section--project-summary" aria-label="Prosjektoppsummering">
-        <div class="section-inner">
-          <div class="project-summary">
-            <p class="project-summary__item">
-              <strong>Problem:</strong>
-              <span data-project-problem>${escapeHtml(narrative.problem)}</span>
-            </p>
-            <p class="project-summary__item">
-              <strong>Løsning:</strong>
-              <span data-project-solution>${escapeHtml(narrative.solution)}</span>
-            </p>
-            <p class="project-summary__item">
-              <strong>Resultat:</strong>
-              <span data-project-outcome>${escapeHtml(narrative.outcome)}</span>
-            </p>
-          </div>
-        </div>
-      </section>
+${summarySection}
 
       <div class="like-share-strip-shell like-share-strip-shell--project" data-project-like-share>
         <div data-component="like-share-strip"></div>
@@ -328,7 +376,7 @@ ${thumbButtons}
 
     <div data-component="site-footer"></div>
 
-    <script src="/assets/data/projects-manifest.js?v=3" defer></script>
+    <script src="/assets/data/projects-manifest.js?v=4" defer></script>
     <script src="/assets/data/project-narratives.js?v=1" defer></script>
 ${schemaBlock}
     <script src="/components-loader.js?v=5" defer></script>
@@ -402,7 +450,7 @@ export function renderProjectsHubHtml({ projects, seoSlugForCatalog }) {
       sizes="192x192"
     />
 
-    <link rel="stylesheet" href="/styles/base.css?v=61" />
+    <link rel="stylesheet" href="/styles/base.css?v=62" />
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JSX18YWHXS"></script>
     <script>
@@ -441,7 +489,7 @@ ${gridCards}
 
     <div data-component="site-footer"></div>
 
-    <script src="/assets/data/projects-manifest.js?v=3" defer></script>
+    <script src="/assets/data/projects-manifest.js?v=4" defer></script>
 ${schemaBlock}
     <script src="/components-loader.js?v=5" defer></script>
     <script src="/shared-nav.js?v=4" defer></script>

@@ -27,7 +27,11 @@ const CURATED_SEO = {
   },
   'prisestimat.html': {
     description:
-      'Prisestimat og små pakker med fast pris for prototype, konsept og 3D-modellering. Overslag for produktutvikling — nyttig for startups før dere starter.',
+      'Prisestimat og pakker med veiledende pris for prototype, konsept og 3D-modellering. Overslag for produktutvikling — nyttig for startups før dere starter.',
+  },
+  // NOTE: Contact page has no visible lead paragraph; keep the SERP sentence here so sync does not collapse it to the H1.
+  'application-form.html': {
+    description: 'Formaa AS Kontaktform. Ta kontakt med oss for en uforpliktende prat',
   },
   'tjenester-prosess.html': {
     title: 'Produktutvikling og 3D-visualisering | Tjenester | Formaa',

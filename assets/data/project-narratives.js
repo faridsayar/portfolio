@@ -1,5 +1,10 @@
 // NOTE: Per-project problem/solution/outcome copy — generated from assets/data/project-narratives.json.
 window.__PROJECT_NARRATIVES = {
+  "vinoa": {
+    "problem": "En serveringskoffert for to skal samle flaske, glass og det lille utstyret i ett objekt som både er enkelt å bære og fint å åpne. Før det finnes en fysisk modell er det vanskelig å se om proporsjonene stemmer, hvordan delene ligger, og hvordan produktet oppleves ute. Vinoa trengte bilder som er nære det ferdige produktet, slik at form, materialer og innhold kan vurderes før produksjon.",
+    "solution": "Vi laget en 3D-modell i målestokk 1:1. Kofferten har plass til en flaske og to glass. Lokket er en skjærefjøl i tre, og under den ligger et uttakbart snacksbrett. Korketrekker og flaskepropp ligger i eget etui. Modellen ble brukt til å sette proporsjoner, åpning, innvendig innredning og materialuttrykk. Deretter visualiserte vi kofferten i studio og i situasjonene den er ment for — båret, satt ned ute, og åpnet på bordet.",
+    "outcome": "Resultatet er en fullskala 3D-modell og et sett visualiseringer Vinoa bruker mot lansering. Bildene er digitale visualiseringer av modellen. Små avvik i farge, materiale, overflate og detaljer kan forekomme på det ferdige produktet."
+  },
   "obseed": {
     "problem": "Ferdigproduserte gitarer dekker sjelden behovet for åtte strenger, lav stemming og et uttrykk som matcher både spillestil og kropp — uten kompromiss på ergonomi og balanse.",
     "solution": "Obseed ble utviklet som et skreddersydd konsept: kropp og halsgeometri tilpasset ekstra strenger, tydelig plassering av hardware, materialvalg og visuell identitet — fra skisse til produksjonsklare detaljer.",

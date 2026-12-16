@@ -414,7 +414,7 @@ function buildPrisestimatGraph(html) {
       url,
       name: 'Pakkepriser og prisestimat for design og produktutvikling | Formaa',
       description:
-        'Fastpris på 3D model med visualisering, konseptpakke og prototypepakke, samt prisestimat for design og produktutvikling hos Formaa.',
+        'Veiledende pris på 3D model med visualisering, konseptpakke og prototypepakke, samt prisestimat for design og produktutvikling hos Formaa.',
     }),
     ...serviceNodes.map((node) => ({
       ...node,

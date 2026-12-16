@@ -1,6 +1,39 @@
 window.__PROJECTS_MANIFEST = {
-  "generatedAt": "2026-10-12T11:21:55.457Z",
+  "generatedAt": "2026-12-16T22:11:21.973Z",
   "projects": [
+    {
+      "slug": "vinoa",
+      "title": "Vinoa",
+      "desc": "Eksklusiv serveringskoffert for to. Vi har bygget en 3D-modell og visualiseringer som viser kofferten lukket, åpnet og i bruk: plass til flaske og to glass, skjærefjøl i tre som også er lokk, uttakbart snacksbrett, og korketrekker og flaskepropp i eget etui.",
+      "folder": "Vinoa",
+      "thumbnail": "assets/images/Projects/Vinoa/Vinoa12.webp",
+      "images": [
+        "assets/images/Projects/Vinoa/Vinoa12.webp",
+        "assets/images/Projects/Vinoa/Vinoa11.webp",
+        "assets/images/Projects/Vinoa/Vinoa10.webp",
+        "assets/images/Projects/Vinoa/Vinoa9.webp",
+        "assets/images/Projects/Vinoa/Vinoa8.webp",
+        "assets/images/Projects/Vinoa/Vinoa7.webp",
+        "assets/images/Projects/Vinoa/Vinoa6.webp",
+        "assets/images/Projects/Vinoa/Vinoa5.webp",
+        "assets/images/Projects/Vinoa/Vinoa4.webp",
+        "assets/images/Projects/Vinoa/Vinoa3.webp",
+        "assets/images/Projects/Vinoa/Vinoa2.webp",
+        "assets/images/Projects/Vinoa/Vinoa1.webp"
+      ],
+      "links": [
+        {
+          "type": "web",
+          "label": "Vinoa nettside",
+          "href": "https://vinoa.no/"
+        },
+        {
+          "type": "instagram",
+          "label": "Instagram @vinoa.no",
+          "href": "https://www.instagram.com/vinoa.no/"
+        }
+      ]
+    },
     {
       "slug": "obseed",
       "title": "Obseed: Skreddersydd 8-strengers gitar",
