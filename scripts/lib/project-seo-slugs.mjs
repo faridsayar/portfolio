@@ -2,6 +2,7 @@
 
 /** @type {Record<string, string>} catalog slug → SEO URL slug */
 export const CATALOG_TO_SEO_SLUG = {
+  vinoa: 'vinoa',
   obseed: 'obseed-custom-8-string-guitar',
   undo: 'undo-desertification',
   nomos: 'nomos-branding',

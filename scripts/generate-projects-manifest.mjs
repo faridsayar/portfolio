@@ -76,6 +76,8 @@ async function main() {
       folder: project.folder,
       thumbnail,
       images,
+      // NOTE: Optional external project links (website, Instagram) rendered beside the summary.
+      ...(Array.isArray(project.links) && project.links.length > 0 ? { links: project.links } : {}),
       ...(project.published === false ? { published: false } : {}),
     });
   }
