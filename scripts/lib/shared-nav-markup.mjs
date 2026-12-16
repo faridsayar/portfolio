@@ -55,11 +55,6 @@ export function getNavItems({ segments, path }) {
       { href: '/en/about', label: 'About', current: enSlug === 'about' },
       { href: '/en/services', label: 'Services', current: isEnServices },
       { href: '/en/projects', label: 'Projects', current: enSlug === 'projects' },
-      {
-        href: '/en/creative-workshop',
-        label: 'Workshop',
-        current: enSlug === 'creative-workshop',
-      },
       { href: '/en/contact', label: 'Contact', current: enSlug === 'contact' },
     ];
   }
@@ -75,10 +70,6 @@ export function getNavItems({ segments, path }) {
     path.startsWith('prosjekt-');
 
   const isBloggPage = path === 'blogg.html' || path.startsWith('blogg-') || segments[0] === 'blogg';
-
-  const isSkaperverkstedPage =
-    path === 'formaa-skaperverksted.html' ||
-    (segments.length === 1 && segments[0] === 'formaa-skaperverksted');
 
   const isKatalogPage = segments[0] === 'katalog';
 
@@ -102,11 +93,6 @@ export function getNavItems({ segments, path }) {
       href: '/katalog',
       label: 'Materialkatalogen',
       current: isKatalogPage,
-    },
-    {
-      href: '/formaa-skaperverksted',
-      label: 'Skaperverksted',
-      current: isSkaperverkstedPage,
     },
     {
       href: '/application-form',
