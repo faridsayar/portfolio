@@ -21,6 +21,8 @@ export const HREFLANG_PAIRS = [
     nb: '/game-assets/sci-fi-clothing-unreal-engine',
     en: '/en/game-assets/sci-fi-clothing-unreal-engine',
   },
+  { nb: '/game-assets/packs', en: '/en/game-assets/packs' },
+  { nb: '/game-assets/level-building', en: '/en/game-assets/level-building' },
 ];
 
 /** Public route → repo HTML source (for hreflang injection). */
@@ -51,6 +53,10 @@ export const HREFLANG_SOURCE_FILES = {
     'game-assets/sci-fi-clothing-unreal-engine/index.html',
   '/en/game-assets/sci-fi-clothing-unreal-engine':
     'en/game-assets/sci-fi-clothing-unreal-engine/index.html',
+  '/game-assets/packs': 'game-assets/packs/index.html',
+  '/en/game-assets/packs': 'en/game-assets/packs/index.html',
+  '/game-assets/level-building': 'game-assets/level-building/index.html',
+  '/en/game-assets/level-building': 'en/game-assets/level-building/index.html',
 };
 
 /** Bidirectional paths for runtime language switch (includes EN service landings). */
@@ -84,6 +90,10 @@ export const NAV_LANG_ROUTES = {
   '/en/game-assets/medieval-armor-metahuman': '/game-assets/medieval-armor-metahuman',
   '/game-assets/sci-fi-clothing-unreal-engine': '/en/game-assets/sci-fi-clothing-unreal-engine',
   '/en/game-assets/sci-fi-clothing-unreal-engine': '/game-assets/sci-fi-clothing-unreal-engine',
+  '/game-assets/packs': '/en/game-assets/packs',
+  '/en/game-assets/packs': '/game-assets/packs',
+  '/game-assets/level-building': '/en/game-assets/level-building',
+  '/en/game-assets/level-building': '/game-assets/level-building',
 };
 
 export function normalizePublicPath(route) {

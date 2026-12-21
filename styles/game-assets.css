@@ -93,7 +93,52 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* NOTE: Category loadout — four large work pages from the hub. */
+/* NOTE: Store icons in the hero HUD — small rounded squares for Fab, CGTrader, and Gumroad. */
+.game-assets-hud__stores {
+  margin-top: 0.35rem;
+  gap: 0.4rem;
+}
+
+.game-assets-hud__stores .social-link {
+  border-radius: 12px;
+  border-color: var(--border-card);
+  background: var(--overlay-black-35);
+  color: var(--color-white);
+}
+
+/* NOTE: Pipeline logos replace the MetaHuman + UE HUD text. Marks only, no square frames. */
+.game-assets-hud__logos {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.game-assets-hud__logo {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  /* NOTE: Source marks are black; invert them to white on the dark hero. */
+  filter: brightness(0) invert(1);
+}
+
+/* NOTE: Library Unreal file is a lockup. Clip to the circular mark so the wordmark stays out of the HUD. */
+.game-assets-hud__logo--unreal {
+  width: 2rem;
+  height: 2rem;
+  overflow: hidden;
+}
+
+.game-assets-hud__logo--unreal img {
+  display: block;
+  width: 3.938rem;
+  height: auto;
+  margin-left: -0.969rem;
+  filter: brightness(0) invert(1);
+}
+
+/* NOTE: Category loadout — large work pages from the hub. */
 .game-assets-loadout {
   display: grid;
   gap: 1rem;
@@ -146,6 +191,11 @@
 .game-assets-loadout__card:hover .game-assets-loadout__title,
 .game-assets-loadout__card:focus-visible .game-assets-loadout__title {
   color: var(--color-hover);
+}
+
+/* NOTE: Packs category card spans the full category grid as a banner. */
+.game-assets-loadout__card--banner {
+  grid-column: 1 / -1;
 }
 
 /* NOTE: Published asset cards on the hub and category pages. */
@@ -309,6 +359,15 @@
 
 /* NOTE: Hire block — commission copy and contact CTA. */
 .game-assets-hire .inquiry-cta {
+  margin-top: 1.25rem;
+}
+
+/* NOTE: Buying block — gap between the store line and the direct-purchase line, and above the contact CTA. */
+.game-assets-buy .section-lead + .section-lead {
+  margin-top: 0.85rem;
+}
+
+.game-assets-buy .inquiry-cta {
   margin-top: 1.25rem;
 }
 

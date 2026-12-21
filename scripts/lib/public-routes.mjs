@@ -21,6 +21,8 @@ export const STATIC_HUB_ROUTES = [
   '/game-assets/unreal-engine-5-8-character-assets',
   '/game-assets/medieval-armor-metahuman',
   '/game-assets/sci-fi-clothing-unreal-engine',
+  '/game-assets/packs',
+  '/game-assets/level-building',
   '/en/game-assets/metahuman-clothing',
   '/en/game-assets/unreal-engine-5-8-character-assets',
   '/en/game-assets/medieval-armor-metahuman',

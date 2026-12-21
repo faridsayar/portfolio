@@ -31,7 +31,7 @@ function ensureLangRoutes() {
 
   window.__langRoutesPromise = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = '/assets/data/lang-routes.js?v=2';
+    script.src = '/assets/data/lang-routes.js?v=3';
     script.onload = () => resolve();
     script.onerror = () => resolve();
     document.head.appendChild(script);

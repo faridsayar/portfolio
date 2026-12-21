@@ -22,6 +22,8 @@ important_urls:
 - https://formaa.no/game-assets/unreal-engine-5-8-character-assets
 - https://formaa.no/game-assets/medieval-armor-metahuman
 - https://formaa.no/game-assets/sci-fi-clothing-unreal-engine
+- https://formaa.no/game-assets/packs
+- https://formaa.no/game-assets/level-building
 - https://formaa.no/en/game-assets/metahuman-clothing
 - https://formaa.no/en/game-assets/unreal-engine-5-8-character-assets
 - https://formaa.no/en/game-assets/medieval-armor-metahuman
@@ -33,6 +35,8 @@ important_urls:
 - https://formaa.no/en/contact
 - https://formaa.no/en/creative-workshop
 - https://formaa.no/en/game-assets
+- https://formaa.no/en/game-assets/packs
+- https://formaa.no/en/game-assets/level-building
 - https://formaa.no/en/product-rendering
 - https://formaa.no/en/cad-modeling
 - https://formaa.no/en/product-animation

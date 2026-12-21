@@ -28,4 +28,8 @@ window.LANG_ROUTES = {
   '/en/game-assets/medieval-armor-metahuman': '/game-assets/medieval-armor-metahuman',
   '/game-assets/sci-fi-clothing-unreal-engine': '/en/game-assets/sci-fi-clothing-unreal-engine',
   '/en/game-assets/sci-fi-clothing-unreal-engine': '/game-assets/sci-fi-clothing-unreal-engine',
+  '/game-assets/packs': '/en/game-assets/packs',
+  '/en/game-assets/packs': '/game-assets/packs',
+  '/game-assets/level-building': '/en/game-assets/level-building',
+  '/en/game-assets/level-building': '/game-assets/level-building',
 };
