@@ -355,6 +355,8 @@ const files = [
     .filter((n) => n.startsWith('prosjekt-') && n.endsWith('.html'))
     .map((n) => path.join(root, n)),
   ...collectHtmlFiles(path.join(root, 'prosjekter')),
+  // NOTE: Norwegian game-asset hubs live outside /en, so they need an explicit collect pass.
+  ...collectHtmlFiles(path.join(root, 'game-assets')),
   ...collectHtmlFiles(path.join(root, 'en')),
 ];
 

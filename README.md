@@ -78,19 +78,23 @@ Before commit or deploy, run the full sequence:
 corepack pnpm publish:prepare
 ```
 
-This runs, in order: `generate:projects-manifest` → `generate:sitemap` → `generate:crawler-files` → `sync:meta-descriptions` → `generate:schema-markup` → `generate:blogg-indexes` → `generate:prosjekter-indexes` → `format`.
+This runs, in order: `generate:projects-manifest` → `generate:project-pages` → `generate:game-asset-cards` → `generate:lang-routes` → `inject:hreflang` → `generate:sitemap` → `generate:crawler-files` → `sync:meta-descriptions` → `generate:schema-markup` → `generate:blogg-indexes` → `generate:legacy-redirect-stubs` → `generate:inline-components` → `format`.
 
 Or step by step:
 
-1. Regenerate `sitemap.xml` with `pnpm generate:sitemap` (auto-discovers `blogg-*.html` stubs, category pages, and static hubs from `scripts/lib/public-routes.mjs`).
-2. Regenerate `robots.txt`, `llms.txt`, and `ai.txt` with `pnpm generate:crawler-files`.
-3. Run `pnpm sync:meta-descriptions` so `meta description` / OG / Twitter text match each page’s visible copy (`section-lead`, hero, article JSON). Homepage uses curated SERP copy (see **SEO Conventions**).
-4. Run `pnpm generate:blogg-indexes` and `pnpm generate:prosjekter-indexes` so folder routes match sitemap paths on GitHub Pages.
-5. Run `pnpm generate:schema-markup` after title/description or FAQ changes.
-6. Verify old URLs were removed (avoid stale `404` entries; `/gallery` must not be listed).
-7. Verify all new canonical routes are included once in `sitemap.xml`.
-8. Deploy to production.
-9. Re-submit `https://formaa.no/sitemap.xml` in Google Search Console.
+1. Regenerate `assets/data/projects-manifest.js` / `.json` with `pnpm generate:projects-manifest`, then write `prosjekter/` hub and project pages with `pnpm generate:project-pages`.
+2. Write published game-asset cards from `assets/data/game-assets.json` with `pnpm generate:game-asset-cards`.
+3. Regenerate `assets/data/lang-routes.js` with `pnpm generate:lang-routes`, then inject hreflang tags with `pnpm inject:hreflang`.
+4. Regenerate `sitemap.xml` with `pnpm generate:sitemap` (auto-discovers `blogg-*.html` stubs, category pages, and static hubs from `scripts/lib/public-routes.mjs`).
+5. Regenerate `robots.txt`, `llms.txt`, and `ai.txt` with `pnpm generate:crawler-files`.
+6. Run `pnpm sync:meta-descriptions` so `meta description` / OG / Twitter text match each page’s visible copy (`section-lead`, hero, article JSON). Homepage uses curated SERP copy (see **SEO Conventions**).
+7. Run `pnpm generate:schema-markup` after title/description or FAQ changes.
+8. Run `pnpm generate:blogg-indexes` and `pnpm generate:legacy-redirect-stubs` so folder routes and legacy stubs match sitemap paths.
+9. Run `pnpm generate:inline-components` so crawlers get side-nav and footer links without JavaScript.
+10. Verify old URLs were removed (avoid stale `404` entries; `/gallery` must not be listed).
+11. Verify all new canonical routes are included once in `sitemap.xml`.
+12. Deploy to production.
+13. Re-submit `https://formaa.no/sitemap.xml` in Google Search Console.
 
 ### SEO / Indexing Maintenance Checklist
 
@@ -197,24 +201,30 @@ To add or edit a service: extend `EN_LANDING_PAGES` in `en-landing-pages.js`, ad
 
 ### Generator scripts
 
-| Script                                    | Purpose                                                                   |
-| ----------------------------------------- | ------------------------------------------------------------------------- |
-| `scripts/generate-projects-manifest.mjs`  | Writes `assets/data/projects-manifest.js` from `project-folders.json`     |
-| `scripts/generate-sitemap.mjs`            | Writes `sitemap.xml` from routes + category/blogg/prosjekt discovery      |
-| `scripts/generate-crawler-files.mjs`      | Writes `robots.txt`, `llms.txt`, `ai.txt`                                 |
-| `scripts/sync-meta-descriptions.mjs`      | Syncs description + titles from page copy (curated override for homepage) |
-| `scripts/generate-schema-markup.mjs`      | Writes JSON-LD `@graph` on indexable HTML pages                           |
-| `scripts/generate-blogg-indexes.mjs`      | Writes `blogg/{slug}/index.html` from root stubs                          |
-| `scripts/generate-prosjekter-indexes.mjs` | Writes `prosjekter/{slug}/index.html` from root stubs                     |
-| `scripts/lib/public-routes.mjs`           | Shared static hub routes for sitemap + crawler files                      |
-| `scripts/lib/project-seo-slugs.mjs`       | Catalog ↔ SEO slug map; unpublished project filter for sitemap/schema     |
+| Script                                       | Purpose                                                                   |
+| -------------------------------------------- | ------------------------------------------------------------------------- |
+| `scripts/generate-projects-manifest.mjs`     | Writes `assets/data/projects-manifest.js` from `project-folders.json`     |
+| `scripts/generate-project-pages.mjs`         | Writes `prosjekter/` hub and `prosjekter/{slug}/index.html`               |
+| `scripts/generate-game-asset-cards.mjs`      | Writes published game-asset cards from `assets/data/game-assets.json`     |
+| `scripts/generate-lang-routes.mjs`           | Writes `assets/data/lang-routes.js` from `scripts/lib/lang-routes.mjs`    |
+| `scripts/inject-hreflang.mjs`                | Injects NO ↔ EN hreflang tags on paired hub pages                         |
+| `scripts/generate-sitemap.mjs`               | Writes `sitemap.xml` from routes + category/blogg/prosjekt discovery      |
+| `scripts/generate-crawler-files.mjs`         | Writes `robots.txt`, `llms.txt`, `ai.txt`                                 |
+| `scripts/sync-meta-descriptions.mjs`         | Syncs description + titles from page copy (curated override for homepage) |
+| `scripts/generate-schema-markup.mjs`         | Writes JSON-LD `@graph` on indexable HTML pages                           |
+| `scripts/generate-blogg-indexes.mjs`         | Writes `blogg/{slug}/index.html` from root stubs                          |
+| `scripts/generate-legacy-redirect-stubs.mjs` | Writes root `prosjekt-*.html` / `blogg-*.html` redirect stubs             |
+| `scripts/generate-inline-components.mjs`     | Inlines side-nav and footer markup for crawlers                           |
+| `scripts/lib/public-routes.mjs`              | Shared static hub routes for sitemap + crawler files                      |
+| `scripts/lib/lang-routes.mjs`                | NO ↔ EN path pairs for hreflang, sitemap hubs, and language switch        |
+| `scripts/lib/project-seo-slugs.mjs`          | Catalog ↔ SEO slug map; unpublished project filter for sitemap/schema     |
 
 ### Project catalog
 
 - Source config: `project-folders.json` (folder names, thumbnails, image order, optional `"published": false`)
 - Generated manifest: `assets/data/projects-manifest.js` / `.json` via `pnpm generate:projects-manifest`
 - Public grids, sitemap, and JSON-LD skip entries with `published: false` (see `scripts/lib/project-seo-slugs.mjs`)
-- SEO URL slugs for published projects map via `CATALOG_TO_SEO_SLUG` in `project-seo-slugs.mjs`; add matching `prosjekt-*.html` stub + run `generate:prosjekter-indexes`
+- SEO URL slugs for published projects map via `CATALOG_TO_SEO_SLUG` in `project-seo-slugs.mjs`; add matching `prosjekt-*.html` stub + run `generate:project-pages`
 
 Structured data currently used (regenerate with `pnpm generate:schema-markup`):
 
