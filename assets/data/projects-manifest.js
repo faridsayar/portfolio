@@ -1,5 +1,5 @@
 window.__PROJECTS_MANIFEST = {
-  "generatedAt": "2026-12-16T22:11:21.973Z",
+  "generatedAt": "2026-12-21T11:26:27.982Z",
   "projects": [
     {
       "slug": "vinoa",

@@ -737,6 +737,27 @@ function processFile(absPath, relPath) {
     return { updated: true, type: 'article' };
   }
 
+  // NOTE: English game-asset pages are not EN landings; write the same @graph WebPage schema as the Norwegian hubs.
+  if (
+    relPath === 'en/game-assets/index.html' ||
+    /^en\/game-assets\/[a-z0-9-]+\/index\.html$/.test(relPath)
+  ) {
+    const pageUrl = url || `${SITE}/${relPath.replace(/\/index\.html$/, '')}`;
+    graph = buildDefaultWebGraph({
+      url: pageUrl,
+      title,
+      description,
+      inLanguage: 'en',
+      breadcrumbs: [
+        { name: 'Formaa', url: `${SITE}/en/` },
+        { name: title.split('|')[0].trim(), url: pageUrl },
+      ],
+    });
+    html = insertSchemaFromGraph(html, graph);
+    write(absPath, html);
+    return { updated: true, type: 'webpage' };
+  }
+
   if (relPath.startsWith('en/') && relPath.endsWith('.html')) {
     const slug = parseEnLandingSlug(html);
     const pages = loadEnLandingPages();

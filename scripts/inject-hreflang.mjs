@@ -8,7 +8,8 @@ import { HREFLANG_SOURCE_FILES, hreflangBlockForRoute } from './lib/lang-routes.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const HREFLANG_RE = /\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+" \/>/gi;
+// NOTE: Match both one-line tags and Prettier-wrapped multiline hreflang links so re-runs replace instead of duplicating.
+const HREFLANG_RE = /\s*<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=)[^>]*>/gi;
 const HREFLANG_MARKER = '<!-- NOTE: hreflang alternates (scripts/inject-hreflang.mjs) -->';
 
 function stripHreflang(html) {

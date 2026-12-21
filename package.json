@@ -9,6 +9,7 @@
     "generate:legacy-redirect-stubs": "node scripts/generate-legacy-redirect-stubs.mjs",
     "sync:meta-descriptions": "node scripts/sync-meta-descriptions.mjs",
     "generate:lang-routes": "node scripts/generate-lang-routes.mjs",
+    "generate:game-asset-cards": "node scripts/generate-game-asset-cards.mjs",
     "inject:hreflang": "node scripts/inject-hreflang.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "generate:crawler-files": "node scripts/generate-crawler-files.mjs",
@@ -20,7 +21,7 @@
     "dev": "serve . -l 3000",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "publish:prepare": "pnpm generate:projects-manifest && pnpm generate:project-pages && pnpm generate:lang-routes && pnpm inject:hreflang && pnpm generate:sitemap && pnpm generate:crawler-files && pnpm sync:meta-descriptions && pnpm generate:schema-markup && pnpm generate:blogg-indexes && pnpm generate:legacy-redirect-stubs && pnpm generate:inline-components && pnpm format"
+    "publish:prepare": "pnpm generate:projects-manifest && pnpm generate:project-pages && pnpm generate:game-asset-cards && pnpm generate:lang-routes && pnpm inject:hreflang && pnpm generate:sitemap && pnpm generate:crawler-files && pnpm sync:meta-descriptions && pnpm generate:schema-markup && pnpm generate:blogg-indexes && pnpm generate:legacy-redirect-stubs && pnpm generate:inline-components && pnpm format"
   },
   "devDependencies": {
     "prettier": "^3.6.2",

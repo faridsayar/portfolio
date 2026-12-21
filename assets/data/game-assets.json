@@ -1,0 +1,321 @@
+{
+  "note": "Game asset catalog. Tags decide which category pages list each asset. After editing tags, run pnpm generate:game-asset-cards.",
+  "categories": {
+    "outfit": ["Outfit"],
+    "character": ["Character", "Skeletal"],
+    "middleage": ["Middleage"],
+    "scifi": ["Sci-fi"],
+    "packs": ["Packs"],
+    "level": ["Level"]
+  },
+  "assets": [
+    {
+      "id": "mage-warlock",
+      "title": "Mage / Warlock Outfit",
+      "tags": ["Outfit", "Character"],
+      "image": "/assets/images/game-assets/mage-03.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "MetaHuman mage- og warlock-antrekk",
+        "meta": "UE 5.8 · 4 LOD · 2K PBR · stav og bok"
+      },
+      "en": {
+        "alt": "MetaHuman mage and warlock outfit",
+        "meta": "UE 5.8 · 4 LOD · 2K PBR · staff and book"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/fce333a5-406e-4dec-a624-f176972cbe33",
+          "nb": "Fab",
+          "en": "Fab"
+        },
+        {
+          "href": "https://www.cgtrader.com/designers/formaa",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        }
+      ],
+      "byCategory": {
+        "character": {
+          "image": "/assets/images/game-assets/mage-01.webp",
+          "nb": {
+            "alt": "Mage-karakterantrekk",
+            "meta": "UE 5.8 MetaHuman-skjelettklær"
+          },
+          "en": {
+            "alt": "Mage character outfit",
+            "meta": "UE 5.8 MetaHuman skeletal clothing"
+          },
+          "links": [
+            {
+              "href": "https://www.fab.com/listings/fce333a5-406e-4dec-a624-f176972cbe33",
+              "nb": "Fab",
+              "en": "Fab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ranger-parametric",
+      "title": "Ranger Parametric Outfit",
+      "tags": ["Outfit"],
+      "image": "/assets/images/game-assets/ranger-04.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Parametrisk MetaHuman-rangerantrekk",
+        "meta": "UE 5.8-garderobe · kappe-cloth · MetaHuman + Epic-skjelett"
+      },
+      "en": {
+        "alt": "Ranger parametric MetaHuman outfit",
+        "meta": "UE 5.8 wardrobe · cloak cloth · MetaHuman + Epic skeleton"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/3fc310ef-e518-4c1e-b565-1f59e6957193",
+          "nb": "Fab",
+          "en": "Fab"
+        },
+        {
+          "href": "https://www.cgtrader.com/3d-models/character/man/ranger-character-armor-of-a-metahuman-rig-pbr",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        }
+      ]
+    },
+    {
+      "id": "elf-warrior",
+      "title": "Elf Warrior Outfit",
+      "tags": ["Outfit"],
+      "image": "/assets/images/game-assets/elf-02.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "MetaHuman-klær for alvkriger",
+        "meta": "UE 5.8-garderobe · 4K PBR · bue og kogger"
+      },
+      "en": {
+        "alt": "Elf warrior MetaHuman clothing",
+        "meta": "UE 5.8 wardrobe · 4K PBR · bow and quiver"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/1586cb12-70db-4667-af1d-85954d64b873",
+          "nb": "Fab",
+          "en": "Fab"
+        },
+        {
+          "href": "https://www.cgtrader.com/designers/formaa",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        }
+      ]
+    },
+    {
+      "id": "desert-survival",
+      "title": "Desert Survival Sci-Fi Outfit",
+      "tags": ["Outfit", "Character", "Sci-fi"],
+      "image": "/assets/images/game-assets/desert-01.webp",
+      "width": 1920,
+      "height": 1080,
+      "nb": {
+        "alt": "Sci-fi-ørkenoverlevelsesantrekk",
+        "meta": "UE 5.8 parametriske klær · maske, skjerf, kappe, kniv"
+      },
+      "en": {
+        "alt": "Desert survival sci-fi outfit",
+        "meta": "UE 5.8 parametric clothing · mask, scarf, cloak, knife"
+      },
+      "links": [
+        {
+          "href": "https://www.cgtrader.com/3d-models/character/sci-fi-character/desert-survival-outfit-metahuman-sci-fi-parametric-clothing",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        },
+        {
+          "href": "https://www.fab.com/sellers/Formaa",
+          "nb": "Fab-butikk",
+          "en": "Fab store"
+        }
+      ]
+    },
+    {
+      "id": "slavic-girl",
+      "title": "Slavic Girl Character",
+      "tags": ["Character", "Skeletal"],
+      "image": "/assets/images/game-assets/slavic-01.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Slavisk jentekarakter",
+        "meta": "MetaHuman-rig · 45k tris · 2K PBR"
+      },
+      "en": {
+        "alt": "Slavic girl character",
+        "meta": "MetaHuman rig · 45k tris · 2K PBR"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/ff82cc44-f3c4-4216-bd57-d472a04feef2",
+          "nb": "Fab",
+          "en": "Fab"
+        }
+      ]
+    },
+    {
+      "id": "medieval-characters-pack",
+      "title": "Medieval Characters Pack",
+      "tags": ["Character", "Skeletal"],
+      "image": "/assets/images/game-assets/fullbody-01.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Middelalderkarakterpakke",
+        "meta": "Fem kleskropper · MetaHuman + Epic-skjelett"
+      },
+      "en": {
+        "alt": "Medieval character pack",
+        "meta": "Five clothing bodies · MetaHuman + Epic skeleton"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/682fb553-9251-4600-bf84-390034a2a0f6",
+          "nb": "Fab",
+          "en": "Fab"
+        }
+      ]
+    },
+    {
+      "id": "warrior-armor-medieval",
+      "title": "Warrior Armor Medieval",
+      "tags": ["Middleage"],
+      "image": "/assets/images/game-assets/warrior-01.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Middelaldersk krigerrustning for MetaHuman",
+        "meta": "MetaHuman-rig · 4K PBR · Y-pose"
+      },
+      "en": {
+        "alt": "Medieval warrior armor for MetaHuman",
+        "meta": "MetaHuman rig · 4K PBR · Y-pose"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/6e097ccd-ebc5-4cd4-9883-ddb78b5350b5",
+          "nb": "Fab",
+          "en": "Fab"
+        },
+        {
+          "href": "https://www.cgtrader.com/3d-models/character/man/medieval-warrior-armor-metahuman-rig",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        }
+      ]
+    },
+    {
+      "id": "medieval-russian-duke",
+      "title": "Medieval Russian Duke",
+      "tags": ["Character", "Skeletal", "Middleage"],
+      "image": "/assets/images/game-assets/duke-02.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Middelaldersk russisk hertug med rustning",
+        "meta": "Knjaz-rustning · MetaHuman + SKM_Manny · kappe"
+      },
+      "en": {
+        "alt": "Medieval Russian duke armor character",
+        "meta": "Knyaz armor · MetaHuman + SKM_Manny · cape"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/3a76fbbb-437b-40e1-8418-3059288d2e41",
+          "nb": "Fab",
+          "en": "Fab"
+        },
+        {
+          "href": "https://www.cgtrader.com/3d-models/character/man/medieval-russian-duke-knyaz-metahuman-rig",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        }
+      ]
+    },
+    {
+      "id": "full-body-warrior-armor",
+      "title": "Full Body Warrior Armor",
+      "tags": ["Middleage"],
+      "image": "/assets/images/game-assets/fullbody-01.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Helkropps middelaldersk krigerrustning",
+        "meta": "37k tris · MetaHuman og SK-Manny · separat kappe"
+      },
+      "en": {
+        "alt": "Medieval warrior full body armor",
+        "meta": "37k tris · MetaHuman and SK-Manny · separate cape"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/336285be-d7fe-4c98-82f2-3df7a4ebc27e",
+          "nb": "Fab",
+          "en": "Fab"
+        }
+      ]
+    },
+    {
+      "id": "medieval-russian-helmet",
+      "title": "Medieval Russian Helmet",
+      "tags": ["Middleage"],
+      "image": "/assets/images/game-assets/helmet-01.webp",
+      "width": 1280,
+      "height": 720,
+      "nb": {
+        "alt": "Middelaldersk russisk hjelm",
+        "meta": "Gratis sett · 2K PBR · Blender-renderscene"
+      },
+      "en": {
+        "alt": "Medieval Russian helmet",
+        "meta": "Free kit · 2K PBR · Blender render scene"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/044e7550-163a-4e9d-92b2-1a9f6030679f",
+          "nb": "Fab",
+          "en": "Fab"
+        }
+      ]
+    },
+    {
+      "id": "modular-scifi-level-kit",
+      "title": "Modular Sci-Fi Level Kit",
+      "tags": ["Sci-fi", "Packs", "Level"],
+      "image": "/assets/images/game-assets/scifi-01.webp",
+      "width": 2560,
+      "height": 1440,
+      "nb": {
+        "alt": "Modulær sci-fi low-poly-pakke",
+        "meta": "Interiør-kitbash · trim sheet · tre teksturstiler"
+      },
+      "en": {
+        "alt": "Modular sci-fi low-poly pack",
+        "meta": "Interior kitbash · trim sheet · three texture styles"
+      },
+      "links": [
+        {
+          "href": "https://www.fab.com/listings/39c4e7f3-b11f-42b8-97cb-aa71b5032e8b",
+          "nb": "Fab",
+          "en": "Fab"
+        },
+        {
+          "href": "https://www.cgtrader.com/designers/formaa",
+          "nb": "CGTrader",
+          "en": "CGTrader"
+        }
+      ]
+    }
+  ]
+}

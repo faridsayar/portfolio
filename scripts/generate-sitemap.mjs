@@ -13,6 +13,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 /** Maps a public route to its on-disk HTML source for lastmod. */
 function routeToSourceFile(route) {
   if (route === '/') return path.join(root, 'index.html');
+  if (route === '/game-assets') return path.join(root, 'game-assets', 'index.html');
+  if (route.startsWith('/game-assets/')) {
+    const slug = route.slice('/game-assets/'.length);
+    return path.join(root, 'game-assets', slug, 'index.html');
+  }
+  if (route === '/en/game-assets') return path.join(root, 'en', 'game-assets', 'index.html');
+  if (route.startsWith('/en/game-assets/')) {
+    const slug = route.slice('/en/game-assets/'.length);
+    return path.join(root, 'en', 'game-assets', slug, 'index.html');
+  }
   if (route === '/katalog') return path.join(root, 'katalog', 'index.html');
   if (route.startsWith('/katalog/')) {
     const slug = route.slice('/katalog/'.length);
@@ -56,9 +66,10 @@ function sitemapHints(route) {
   if (['/en/', '/en/about', '/en/services', '/en/projects', '/en/contact'].includes(route)) {
     return { changefreq: 'weekly', priority: '0.8' };
   }
-  if (route === '/formaa-skaperverksted' || route === '/ux') {
+  if (route === '/formaa-skaperverksted' || route === '/ux' || route === '/game-assets') {
     return { changefreq: 'weekly', priority: '0.8' };
   }
+  if (route.startsWith('/game-assets/')) return { changefreq: 'monthly', priority: '0.7' };
   if (route === '/katalog') return { changefreq: 'monthly', priority: '0.8' };
   if (route.startsWith('/katalog/')) return { changefreq: 'monthly', priority: '0.7' };
   if (route.startsWith('/blogg/')) return { changefreq: 'monthly', priority: '0.7' };

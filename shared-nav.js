@@ -31,7 +31,7 @@ function ensureLangRoutes() {
 
   window.__langRoutesPromise = new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = '/assets/data/lang-routes.js?v=1';
+    script.src = '/assets/data/lang-routes.js?v=3';
     script.onload = () => resolve();
     script.onerror = () => resolve();
     document.head.appendChild(script);
@@ -151,6 +151,7 @@ function renderSharedNav() {
         'product-rendering': '/en/product-rendering',
         'cad-modeling': '/en/cad-modeling',
         'product-animation': '/en/product-animation',
+        'game-assets': '/en/game-assets',
       }
     : {
         projects: '/prosjekter',
@@ -163,6 +164,7 @@ function renderSharedNav() {
         application: '/application-form',
         pricing: '/prisestimat',
         karriere: '/karriere',
+        'game-assets': '/game-assets',
       };
 
   navRoots.forEach((nav) => {

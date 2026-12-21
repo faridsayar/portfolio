@@ -57,6 +57,7 @@
         <a class="site-footer__link" href="/oss" data-footer-link="about">Oss</a>
         <a class="site-footer__link" href="/application-form" data-footer-link="application">Kontaktform</a>
         <a class="site-footer__link" href="/prisestimat" data-footer-link="pricing">Prisestimat</a>
+        <a class="site-footer__link" href="/game-assets" data-footer-link="game-assets">Game assets</a>
       </div>
     </div>
     <p class="site-footer__text">
@@ -75,6 +76,7 @@
         <a class="site-footer__link" href="/en/services" data-footer-link="services">Services</a>
         <a class="site-footer__link" href="/en/projects" data-footer-link="projects">Projects</a>
         <a class="site-footer__link" href="/en/contact" data-footer-link="application">Contact</a>
+        <a class="site-footer__link" href="/en/game-assets" data-footer-link="game-assets">Game assets</a>
       </div>
     </div>
     <p class="site-footer__text">
