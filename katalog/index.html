@@ -49,7 +49,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/square-favicon.svg?v=2" sizes="any" />
 
     <link rel="stylesheet" href="../styles/base.css?v=61" />
-    <link rel="stylesheet" href="../styles/katalog.css?v=14" />
+    <link rel="stylesheet" href="../styles/katalog.css?v=16" />
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JSX18YWHXS"></script>
     <script>
@@ -122,6 +122,16 @@
           <a class="katalog-pdf-cta" href="https://buy.stripe.com/5kQdRb3zx3q89jQ0Gw1Nu01">
             <!-- NOTE: Catalogue cover thumbnail in a light pad with book shadow. -->
             <span class="katalog-pdf-cta__cover-wrap">
+              <!-- NOTE: Interior spread shown to the left of the catalogue cover, same row. -->
+              <img
+                class="katalog-pdf-cta__spread"
+                src="/katalog/katalog-oppslag.png"
+                alt="Oppslag fra materialkatalogen med plastmaterialer"
+                width="1024"
+                height="648"
+                loading="lazy"
+                decoding="async"
+              />
               <img
                 class="katalog-pdf-cta__cover"
                 src="/katalog/Katalog-thumbnail.png"
@@ -137,7 +147,8 @@
               <!-- NOTE: Simple price tag under the PDF purchase button (50 NOK uten MVA). -->
               <span class="katalog-pdf-cta__price">50,-</span>
               <span class="katalog-pdf-cta__desc"
-                >Printvennlig og brukervennlig versjon av hele katalogen med flere materialer</span
+                >Printvennlig og brukervennlig versjon av hele katalogen med 70 mest brukte
+                materialer</span
               >
             </span>
           </a>
@@ -149,6 +160,8 @@
 
           <!-- NOTE: Material type index — square sample image + description + material names. -->
           <nav class="katalog-type-nav" aria-label="Materialgrupper">
+            <!-- NOTE: Title above the first material group (Tre). -->
+            <h2 class="section-title">Materialgrupper</h2>
             <!-- NOTE: Type hub link — sample image from the group + SEO copy. -->
             <a class="katalog-type-link" href="/katalog/tre">
               <img
@@ -558,6 +571,9 @@
             >
             <a class="site-footer__link" href="/prisestimat" data-footer-link="pricing"
               >Prisestimat</a
+            >
+            <a class="site-footer__link" href="/game-assets" data-footer-link="game-assets"
+              >Game assets</a
             >
           </div>
         </div>

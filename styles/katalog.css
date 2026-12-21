@@ -20,24 +20,42 @@ body.katalog-page.single-page-body {
   max-width: 36rem;
 }
 
-/* NOTE: Light pad behind the book cover. */
+/* NOTE: Light pad behind the book cover and interior spread. */
 .katalog-pdf-cta__cover-wrap {
   flex-shrink: 0;
   display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   padding: 0.65rem;
   background: var(--surface-panel);
   border-radius: 14px;
 }
 
-.katalog-pdf-cta__cover {
+.katalog-pdf-cta__cover,
+.katalog-pdf-cta__spread {
   display: block;
+  border-radius: 6px;
+  /* NOTE: Subtle drop shadow so the cover and spread read as pages on the pad. */
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.katalog-pdf-cta__cover {
   width: 9rem;
   height: auto;
   aspect-ratio: 595 / 842;
   object-fit: cover;
-  border-radius: 6px;
-  /* NOTE: Subtle drop shadow so the cover reads as a book on the pad. */
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* NOTE: Landscape interior spread, same row and height as the cover. */
+.katalog-pdf-cta__spread {
+  width: auto;
+  height: calc(9rem * 842 / 595);
+  max-width: 22rem;
+  object-fit: contain;
+}
+
+.katalog-pdf-cta:has(.katalog-pdf-cta__spread) {
+  max-width: 56rem;
 }
 
 .katalog-pdf-cta__copy {
@@ -74,10 +92,21 @@ body.katalog-page.single-page-body {
   .katalog-pdf-cta,
   .katalog-pdf-download {
     align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
   }
 
   .katalog-pdf-cta__cover {
     width: 7rem;
+  }
+
+  .katalog-pdf-cta__spread {
+    height: calc(7rem * 842 / 595);
+    max-width: 100%;
+  }
+
+  .katalog-pdf-cta__cover-wrap {
+    flex-wrap: wrap;
   }
 }
 

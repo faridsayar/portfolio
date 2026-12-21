@@ -1,0 +1,346 @@
+/* NOTE: Draft 3D game-asset production pages — hub + category subpages. Uses existing tokens only. */
+
+/* NOTE: Full-bleed cinematic hero with HUD copy over the asset still. */
+.game-assets-page .game-assets-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.game-assets-page .game-assets-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.game-assets-page .game-assets-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.game-assets-page .game-assets-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--overlay-black-35) 0%,
+    transparent 28%,
+    var(--overlay-black-35) 100%
+  );
+}
+
+.game-assets-page .game-assets-hero__inner {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 4.5rem;
+}
+
+.game-assets-page .game-assets-hero .breadcrumb,
+.game-assets-page .game-assets-hero .section-kicker,
+.game-assets-page .game-assets-hero .section-title,
+.game-assets-page .game-assets-hero .section-lead {
+  color: var(--color-white);
+}
+
+.game-assets-page .game-assets-hero .section-title {
+  max-width: 16ch;
+}
+
+.game-assets-page .game-assets-hero .section-lead {
+  max-width: 38rem;
+}
+
+/* NOTE: HUD stat strip under the hero title — published counts and store names. */
+.game-assets-hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  max-width: 42rem;
+}
+
+.game-assets-hud__item {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  background: var(--overlay-black-35);
+}
+
+.game-assets-hud__label {
+  display: block;
+  font-size: var(--font-size-breadcrumb);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.game-assets-hud__value {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* NOTE: Category loadout — four large work pages from the hub. */
+.game-assets-loadout {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.game-assets-loadout__card {
+  position: relative;
+  display: grid;
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  background: var(--surface-card);
+  color: var(--color-text-on-card);
+  text-decoration: none;
+}
+
+.game-assets-loadout__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-assets-loadout__copy {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, transparent, var(--overlay-black-35));
+}
+
+.game-assets-loadout__kicker {
+  margin: 0 0 0.35rem;
+  font-size: var(--font-size-breadcrumb);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.game-assets-loadout__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight-heading);
+}
+
+.game-assets-loadout__card:hover .game-assets-loadout__title,
+.game-assets-loadout__card:focus-visible .game-assets-loadout__title {
+  color: var(--color-hover);
+}
+
+/* NOTE: Published asset cards on the hub and category pages. */
+.game-assets-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.game-assets-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  background: var(--surface-card);
+  color: var(--color-text-on-card);
+}
+
+.game-assets-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--color-black);
+}
+
+.game-assets-card__body {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+
+.game-assets-card__title {
+  margin: 0;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+.game-assets-card__meta {
+  margin: 0;
+  font-size: var(--font-size-caption-sm);
+  opacity: 0.75;
+}
+
+.game-assets-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+/* NOTE: Main still + thumbnail rail for asset galleries. */
+.game-assets-gallery {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.game-assets-gallery__stage {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-black);
+}
+
+.game-assets-gallery__stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.game-assets-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.game-assets-gallery__thumb {
+  padding: 0;
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-black);
+  cursor: pointer;
+}
+
+.game-assets-gallery__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.game-assets-gallery__thumb[aria-pressed='true'] {
+  border-color: var(--color-hover);
+}
+
+/* NOTE: Demo / process stills when a published video file is not on the site yet. */
+.game-assets-demo {
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  background: var(--color-black);
+}
+
+.game-assets-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.game-assets-demo__caption {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  font-size: var(--font-size-caption-sm);
+  opacity: 0.8;
+}
+
+/* NOTE: Technical spec tiles — engine, skeleton, textures, LODs. */
+.game-assets-specs {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.game-assets-spec {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+
+.game-assets-spec__label {
+  margin: 0 0 0.3rem;
+  font-size: var(--font-size-breadcrumb);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.game-assets-spec__value {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* NOTE: Store + tutorial action row. */
+.game-assets-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.game-assets-note {
+  margin: 0.85rem 0 0;
+  max-width: 48rem;
+  font-size: var(--font-size-body-sm);
+  opacity: 0.75;
+}
+
+/* NOTE: Hire block — commission copy and contact CTA. */
+.game-assets-hire .inquiry-cta {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .game-assets-hud {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .game-assets-loadout {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .game-assets-loadout__card:first-child {
+    grid-row: span 2;
+    min-height: 28rem;
+  }
+
+  .game-assets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-assets-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .game-assets-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .game-assets-specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

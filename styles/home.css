@@ -357,6 +357,19 @@
   align-self: center;
 }
 
+/* NOTE: Unreal mark is black and wider than the other plate icons — invert to white and size to the icon column width so the wordmark stays clear of the copy. */
+.home-section--note .home-scope-note__icon--unreal {
+  width: 4.0625rem;
+  height: auto;
+  aspect-ratio: 256 / 210;
+  filter: brightness(0) invert(1);
+}
+
+/* NOTE: Extra right inset so the Game assets line wraps before the plate edge. */
+.home-section--note .home-scope-note__copy--inset {
+  padding-right: 1.5rem;
+}
+
 .home-section--note .home-scope-note__copy {
   min-width: 0;
 }
@@ -401,6 +414,17 @@
     width: auto;
     height: 100%;
     align-self: stretch;
+  }
+
+  /* NOTE: Keep the Unreal wordmark at the same column width as the other plate icons. */
+  .home-section--note .home-scope-note__icon--unreal {
+    width: 6.375rem;
+    height: auto;
+    align-self: center;
+  }
+
+  .home-section--note .home-scope-note__copy--inset {
+    padding-right: 2.5rem;
   }
 
   .home-section--note .home-scope-note__title {
